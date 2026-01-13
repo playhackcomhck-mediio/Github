@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Win Simulator - Opera Edition</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body, html { height: 100%; overflow: hidden; }
+
+        /* Masaüstü Arka Planı */
+        #desktop {
+            height: calc(100vh - 45px);
+            background: url('https://wallpaperaccess.com/full/2454519.jpg') center/cover;
+            position: relative;
+        }
+
+        /* Opera Pencere Tasarımı */
+        .window {
+            position: absolute;
+            top: 40px;
+            left: 60px;
+            width: 850px;
+            height: 550px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #444;
+        }
+
+        /* Opera Üst Bar (Kırmızı O ve Sekmeler) */
+        .opera-header {
+            background: #f1f1f1;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            cursor: move;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .opera-logo {
+            background: #ff1b2d;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 14px;
+            margin-right: 15px;
+        }
+
+        .tab {
+            background: white;
+            padding: 5px 15px;
+            border-radius: 5px 5px 0 0;
+            font-size: 12px;
+            border: 1px solid #ccc;
+            border-bottom: none;
+        }
+
+        /* Adres Çubuğu */
+        .opera-addr-bar {
+            background: #fff;
+            padding: 8px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .opera-addr-bar input {
+            flex-grow: 1;
+            padding: 5px 15px;
+            border-radius: 20px;
+            border: 1px solid #ccc;
+            background: #f1f1f1;
+            outline: none;
+        }
+
+        .win-controls { margin-left: auto; }
+        .win-controls button {
+            border: none; background: none; padding: 5px 10px; cursor: pointer;
+        }
+        .win-controls .close:hover { background: #e81123; color: white; }
+
+        /* İçerik */
+        .browser-frame {
+            flex-grow: 1;
+            border: none;
+            background: #fff;
+        }
+
+        /* Görev Çubuğu */
+        #taskbar {
+            height: 45px;
+            background: rgba(0,0,0,0.85);
+            position: fixed;
+            bottom: 0; width: 100%;
+            display: flex; align-items: center; padding: 0 10px;
+        }
+
+        .opera-task-icon {
+            background: #ff1b2d;
+            color: white;
+            border: none;
+            width: 35px; height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="desktop">
+    <div class="window" id="opera-win">
+        <div class="opera-header" id="drag-zone">
+            <div class="opera-logo">O</div>
+            <div class="tab">Yeni Sekme</div>
+            <div class="win-controls">
+                <button onclick="closeOpera()">_</button>
+                <button class="close" onclick="closeOpera()">X</button>
+            </div>
+        </div>
+        <div class="opera-addr-bar">
+            <span>⬅️</span>
+            <span>➡️</span>
+            <span>🔄</span>
+            <input type="text" value="https://www.google.com/search?q=opera+browser" id="url-input">
+        </div>
+        <iframe class="browser-frame" src="https://www.bing.com" id="browser-iframe"></iframe>
+    </div>
+</div>
+
+<div id="taskbar">
+    <button style="background:none; border:none; color:white; font-size:20px; cursor:pointer;">田</button>
+    <button class="opera-task-icon" onclick="openOpera()">O</button>
+</div>
+
+<script>
+    const win = document.getElementById("opera-win");
+    const dragZone = document.getElementById("drag-zone");
+
+    // Sürükleme Mantığı
+    let isDragging = false;
+    let offset = { x: 0, y: 0 };
+
+    dragZone.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        offset.x = e.clientX - win.offsetLeft;
+        offset.y = e.clientY - win.offsetTop;
+    });
+
+    document.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        win.style.left = (e.clientX - offset.x) + "px";
+        win.style.top = (e.clientY - offset.y) + "px";
+    });
+
+    document.addEventListener("mouseup", () => isDragging = false);
+
+    // Kapat / Aç Fonksiyonları
+    function closeOpera() { win.style.display = "none"; }
+    function openOpera() { win.style.display = "flex"; }
+</script>
+
+</body>
+</html>
